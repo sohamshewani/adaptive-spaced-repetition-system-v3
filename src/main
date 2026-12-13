@@ -1,0 +1,45 @@
+#include <iostream>
+#include <cstdlib>
+#include "include/config.h"
+#include "include/user_management.h"
+#include "include/spaced_repetition_engine.h"
+#include "include/leitner_system.h"
+#include "include/forgetting_curve.h"
+#include "include/export.h"
+
+int main(int argc, char *argv[]) {
+    // Initialize configuration
+    Config config;
+    config.loadConfig();
+
+    // Initialize user management
+    UserManagement userManagement;
+    userManagement.loadUsers();
+
+    // Initialize spaced repetition engine
+    SpacedRepetitionEngine engine;
+    engine.loadCards();
+
+    // Initialize Leitner system
+    LeitnerSystem leitnerSystem;
+
+    // Initialize forgetting curve
+    ForgettingCurve forgettingCurve;
+
+    // Export data
+    Export exportData;
+    exportData.exportData();
+
+    // Start the application
+    while (true) {
+        // Handle user input
+        std::string input = userManagement.getUserInput();
+        if (input == "exit") {
+            break;
+        }
+        // Process input
+        engine.processInput(input);
+    }
+
+    return 0;
+}
